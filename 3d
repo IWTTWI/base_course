@@ -1,59 +1,45 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.animation import FuncAnimation
-plt.style.use('dark_background')
-
-def window_animations():
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 6))
-    fig.suptitle(fontsize=16)
-def get_butterfly(t):
-    factor = np.exp(np.cos(t)) - 2 * np.cos(4 * t) + np.sin(t / 12)**5
-    x = np.sin(t) * factor
-    y = np.cos(t) * factor
-    return x, y
-def get_heart(t):
-    x = 16 * np.sin(t)**3
-    y = 13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t)
-    return x, y
-
-def init():
-    line1.set_data([], [])
-    line2.set_data([], [])
-    return line1, line2
-
-def update(frame):
-    idx_b = min(frame * 4, len(t_butterfly))
-    xb, yb = get_butterfly(t_butterfly[:idx_b])
-    line1.set_data(xb, yb)
-    idx_h = min(frame, len(t_heart))
-    xh, yh = get_heart(t_heart[:idx_h])
-    line2.set_data(xh, yh)
-    return line1, line2
-
-    # Бабочка
-    t_butterfly = np.linspace(0, 12 * np.pi, 2000)
-    line1, = ax1.plot([], [], lw=1.5, color='cyan', label='Бабочка')
-    ax1.set_xlim(-5, 5)
-    ax1.set_ylim(-5, 5)
-    ax1.set_aspect('equal')
-    ax1.set_title(r'$x=\ sin(t) \ cdot (e^{\ cos(t)} - 2\ cos(4t) + \ sin^5(\ frac{t}{12}))$')
-    ax1.grid(alpha=0.2)
-
-
-    # Сердце
-    t_heart = np.linspace(0, 2 * np.pi, 500)
-    line2, = ax2.plot([], [], lw=2, color='red', label='Сердце')
-    ax2.set_xlim(-20, 20)
-    ax2.set_ylim(-20, 20)
-    ax2.set_aspect('equal')
-    ax2.set_title('Сердце (кривая)')
-    ax2.grid(alpha=0.2)
-
-    ani = FuncAnimation(fig, update, frames=500, init_func=init, 
-                        blit=True, interval=20, repeat=True)
-
-    plt.tight_layout(rect=[0, 0.03, 1, 0.95])
-    plt.show()
-
-if __name__ == "__main__":
-    window_animations()
+import mpl_toolkits.mplot3d.axes3d as plt3
+fig = plt.figure(figsize=(15, 12))
+plt.rcParams.update({'font.size': 10})
+#a
+axv1 = fig.add_subplot(221, projection='3d')
+x = np.linspace(-2, 2, 50)
+y = np.linspace(-2, 2, 50)
+x, y = np.meshgrid(x, y)
+z = x**2 + y**2
+axv1.plot_surface(x, y, z, cmap='viridis', edgecolor='none')
+axv1.set_title('Параболоид')
+#b
+axv2 = fig.add_subplot(222, projection='3d')
+u = np.linspace(0, 2 * np.pi, 50)
+v = np.linspace(-2, 2, 50)
+u, v = np.meshgrid(u, v)
+x = np.sqrt(1 + v**2) * np.cos(u)
+y = np.sqrt(1 + v**2) * np.sin(u)
+z = v
+axv2.plot_surface(x, y, z, cmap='plasma', edgecolor='none')
+axv2.set_title('Гиперболоид')
+#v
+axv3 = fig.add_subplot(223, projection='3d')
+r = np.linspace(0, 2, 50)
+theta = np.linspace(0, 2 * np.pi * 2, 50) 
+r, theta = np.meshgrid(r, theta)
+x = r * np.cos(theta)
+y = r * np.sin(theta)
+z = theta 
+axv3.plot_surface(x, y, z, cmap='magma', edgecolor='none')
+axv3.set_title('Геликоид')
+#g
+axv4 = fig.add_subplot(224, projection='3d')
+r = np.linspace(0, 2, 50)
+u = np.linspace(0, 2 * np.pi, 50)
+r, u = np.meshgrid(r, u)
+x = r * np.cos(u)
+y = r * np.sin(u)
+z = 2 * np.sin(2 * u) 
+axv4.plot_surface(x, y, z, cmap='ocean', edgecolor='none')
+axv4.set_title('Коноид')
+plt.tight_layout()
+plt.show()
