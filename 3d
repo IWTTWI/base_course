@@ -1,0 +1,59 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+plt.style.use('dark_background')
+
+def window_animations():
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 6))
+    fig.suptitle(fontsize=16)
+def get_butterfly(t):
+    factor = np.exp(np.cos(t)) - 2 * np.cos(4 * t) + np.sin(t / 12)**5
+    x = np.sin(t) * factor
+    y = np.cos(t) * factor
+    return x, y
+def get_heart(t):
+    x = 16 * np.sin(t)**3
+    y = 13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t)
+    return x, y
+
+def init():
+    line1.set_data([], [])
+    line2.set_data([], [])
+    return line1, line2
+
+def update(frame):
+    idx_b = min(frame * 4, len(t_butterfly))
+    xb, yb = get_butterfly(t_butterfly[:idx_b])
+    line1.set_data(xb, yb)
+    idx_h = min(frame, len(t_heart))
+    xh, yh = get_heart(t_heart[:idx_h])
+    line2.set_data(xh, yh)
+    return line1, line2
+
+    # Бабочка
+    t_butterfly = np.linspace(0, 12 * np.pi, 2000)
+    line1, = ax1.plot([], [], lw=1.5, color='cyan', label='Бабочка')
+    ax1.set_xlim(-5, 5)
+    ax1.set_ylim(-5, 5)
+    ax1.set_aspect('equal')
+    ax1.set_title(r'$x=\ sin(t) \ cdot (e^{\ cos(t)} - 2\ cos(4t) + \ sin^5(\ frac{t}{12}))$')
+    ax1.grid(alpha=0.2)
+
+
+    # Сердце
+    t_heart = np.linspace(0, 2 * np.pi, 500)
+    line2, = ax2.plot([], [], lw=2, color='red', label='Сердце')
+    ax2.set_xlim(-20, 20)
+    ax2.set_ylim(-20, 20)
+    ax2.set_aspect('equal')
+    ax2.set_title('Сердце (кривая)')
+    ax2.grid(alpha=0.2)
+
+    ani = FuncAnimation(fig, update, frames=500, init_func=init, 
+                        blit=True, interval=20, repeat=True)
+
+    plt.tight_layout(rect=[0, 0.03, 1, 0.95])
+    plt.show()
+
+if __name__ == "__main__":
+    window_animations()
