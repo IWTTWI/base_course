@@ -1,0 +1,2 @@
+A=0
+for x in [k*0.25 for k in range (-100,100)]:
